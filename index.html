@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Рогалик — Инвентарь + Сеть</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="gameWrap">
+  <canvas id="c"></canvas>
+
+  <!-- ДЖОЙСТИК -->
+  <div id="joystick">
+    <div id="joyBase">
+      <div id="joyKnob"></div>
+    </div>
+  </div>
+
+  <!-- КНОПКА АТАКИ -->
+  <div id="actionBtn">⚔</div>
+
+  <!-- ОСНОВНАЯ РУКА -->
+  <div id="offhandSlot">
+    <span class="label">Л</span>
+    <span class="empty">·</span>
+  </div>
+
+  <!-- ХОТБАР -->
+  <div id="hotbar"></div>
+
+  <!-- HP / ГОЛОД -->
+  <div id="hearts"></div>
+  <div id="hunger"></div>
+
+  <!-- ИНВЕНТАРЬ: КНОПКА -->
+  <button id="inventoryBtn">📦</button>
+
+  <!-- ИНВЕНТАРЬ: ПАНЕЛЬ -->
+  <div id="inventoryPanel">
+    <div class="inv-header">ИНВЕНТАРЬ</div>
+    <div id="inventoryGrid"></div>
+  </div>
+
+  <!-- СЕТЬ: КНОПКА -->
+  <button id="netBtn">🌐</button>
+
+  <!-- СЕТЬ: ПАНЕЛЬ -->
+  <div id="netPanel">
+    <div class="net-header">СЕТЕВАЯ ИГРА</div>
+    <button id="hostBtn">Создать комнату</button>
+    <div id="roomCodeDisplay"></div>
+    <input id="roomCodeInput" placeholder="КОД" maxlength="6" autocomplete="off">
+    <button id="joinBtn">Присоединиться</button>
+  </div>
+
+  <!-- ТЕСТ-КНОПКА -->
+  <button id="testBtn">истратить все сердечки</button>
+
+  <!-- ТОСТ -->
+  <div id="toast"></div>
+
+  <!-- ЭКРАН СМЕРТИ -->
+  <div id="deathScreen">
+    <h1>ВЫ ПОГИБЛИ</h1>
+    <p>Сердечки закончились...</p>
+    <button id="respawnBtn">Возродиться</button>
+  </div>
+</div>
+
+<!-- PeerJS (CDN) — нужен для WebRTC-соединения -->
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<!-- МОДУЛИ ИГРЫ (порядок важен!) -->
+<script src="js/sprites.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/map.js"></script>
+<script src="js/mobs.js"></script>
+<script src="js/player.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/network.js"></script>
+<script src="js/game.js"></script>
+
+</body>
+</html>
